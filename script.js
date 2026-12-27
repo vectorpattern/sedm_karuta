@@ -22,6 +22,19 @@ const gameScreen = document.querySelector("#game-screen");
 const setupSteps = [...document.querySelectorAll(".setup-step")];
 const settingSummary = document.querySelector("#setting-summary");
 const cardBoard = document.querySelector("#card-board");
+const physicalAnswer = document.querySelector("#physical-answer");
+const physicalAnswerLabel = document.querySelector("#physical-answer-label");
+const physicalAnswerImage = document.querySelector("#physical-answer-image");
+
+function showPhysicalAnswer() {
+  if (!activeSettings || isVirtualMode() || currentAnswer === null || gameScreen.hidden) return;
+  const card = cardForQuestion(currentAnswer);
+  const label = `${card.cardType}${numberText(card.cardNumber, 2)}`;
+  physicalAnswerLabel.textContent = label;
+  physicalAnswerImage.src = `カルタ札/${label}.png`;
+  physicalAnswerImage.alt = `正解のカルタ札 ${label}`;
+  physicalAnswer.hidden = false;
+}
 const audio = document.querySelector("#reader");
 const bgm = new Audio("assets/sfx/bgm.m4a");
 const correctSound = new Audio("assets/sfx/correct.mp3");
@@ -473,6 +486,7 @@ function startCountdown() {
 }
 
 function playQuestion() {
+  physicalAnswer.hidden = true;
   clearTimers();
   document.querySelectorAll(".card.is-wrong").forEach((card) => card.classList.remove("is-wrong"));
   currentAnswer = questionOrder[questionIndex];
@@ -634,6 +648,7 @@ function handleTimeout() {
 }
 
 function replayQuestion() {
+  physicalAnswer.hidden = true;
   if (isOnlineMatch()) {
     if (!currentAnswer || onlineRoom?.phase !== "playing") return;
     audio.currentTime = 0;
@@ -665,6 +680,7 @@ function startGame() {
 }
 
 async function setupGame(settings, order) {
+  physicalAnswer.hidden = true;
   cardBoard.style.removeProperty("--board-frame-color");
   const session = ++gameSession;
   activeSettings = settings;
@@ -893,6 +909,7 @@ async function runRoomAction(action) {
 }
 
 function showSetup() {
+  physicalAnswer.hidden = true;
   cardBoard.style.removeProperty("--board-frame-color");
   voiceChat.reset();
   clearCaptureNotices();
@@ -1054,7 +1071,8 @@ audio.addEventListener("ended", () => {
     if (canAnswer && !nextQuestionId) startCountdown();
   } else {
     nextButton.disabled = false;
-    setMessage("読み上げが終わりました。次の句へ進む準備ができました。");
+    showPhysicalAnswer();
+    setMessage("読み上げが終わりました。正解の札を確認して、次の句へ進んでください。");
   }
 });
 

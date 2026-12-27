@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SEDM カルタ</title>
-    <link rel="stylesheet" href="style.css?v=20261031-rejoin" />
+    <link rel="stylesheet" href="style.css?v=20261228-physical-answer" />
   </head>
   <body>
     <main class="game-shell">
@@ -76,6 +76,10 @@
         <section id="online-players" class="online-players" aria-label="参加者の取得枚数" hidden></section>
         <div id="game-voice"></div>
         <section id="card-board" class="card-board" aria-label="カルタ札"></section>
+        <figure id="physical-answer" class="physical-answer" aria-live="polite" hidden>
+          <figcaption>正解の札：<strong id="physical-answer-label"></strong></figcaption>
+          <img id="physical-answer-image" alt="" />
+        </figure>
       </section>
     </main>
     <dialog id="result-dialog" class="result-dialog">
@@ -116,6 +120,6 @@
       </div>
     </dialog>
     <audio id="reader" preload="auto"></audio>
-    <script type="module" src="script.js?v=20261031-distinct-colors"></script>
+    <script type="module" src="script.js?v=20261228-physical-answer"></script>
   </body>
 </html>
